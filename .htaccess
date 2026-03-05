@@ -1,0 +1,21 @@
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L]
+
+<IfModule mod_headers.c>
+    # Disabilita cache per HTML, CSS, JS, JSON
+    <FilesMatch "\.(html|htm|php|css|js|json)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>
+
+
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+FileETag None
